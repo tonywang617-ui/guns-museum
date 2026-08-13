@@ -166,6 +166,13 @@ https://upload.wikimedia.org/wikipedia/commons/thumb/{hash前两位}/{hash下两
 - 复盘日期：
 - 复盘结果：
 
+### 部署入口记录
+
+| 入口 | 地址 | 适用场景 |
+|------|------|----------|
+| GitHub Pages（国内推荐） | https://tonywang617-ui.github.io/guns-museum/ | 中国大陆用户日常访问 |
+| Vercel（海外/备用） | https://guns-museum.vercel.app | 海外网络环境或备用访问 |
+
 ### 待办更新
 
 - [ ] 根据孩子实际游玩反馈调整题目难度和数量。
