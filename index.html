@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小小枪械探险家</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 探险邀请函 -->
+  <div id="intro-screen" class="intro-screen">
+    <div class="intro-box">
+      <div class="adventure-badge">探险邀请函</div>
+      <h1>小小枪械探险家</h1>
+      <p class="intro-subtitle">欢迎来到枪械博物馆，开启你的发现之旅！</p>
+      <blockquote>
+        「罪孽不在于步枪，而在于扣动扳机的人。」
+        <cite>—— 米哈伊尔·卡拉什尼科夫</cite>
+      </blockquote>
+      <p class="intro-explain">枪本身不会做决定，是人的选择决定了对错。</p>
+      <button id="enter-btn" class="btn btn-primary btn-bounce">开始探险</button>
+      <p class="intro-safety">真枪很危险，只有大人能碰；看到真枪要告诉大人。</p>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="app" class="app hidden">
+    <header class="site-header">
+      <div class="header-content">
+        <div class="header-badge">博物馆</div>
+        <h1>小小枪械探险家</h1>
+        <nav class="main-nav">
+          <button class="nav-btn active" data-section="museum">展览馆</button>
+          <button class="nav-btn" data-section="timeline">时光隧道</button>
+          <button class="nav-btn" data-section="games">挑战营地</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 展览馆 -->
+      <section id="museum-section" class="section active">
+        <div class="section-header">
+          <h2>展览馆</h2>
+          <p class="section-desc">点击卡片，发现每把枪背后的故事。</p>
+        </div>
+        <div class="controls">
+          <div class="search-row">
+            <input type="text" id="search-input" placeholder="输入枪名、国家或年份搜索..." class="search-input">
+            <button id="daily-fact-btn" class="btn btn-secondary">今日冷知识</button>
+          </div>
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="手枪">手枪</button>
+            <button class="filter-btn" data-filter="左轮">左轮</button>
+            <button class="filter-btn" data-filter="步枪">步枪</button>
+            <button class="filter-btn" data-filter="狙击枪">狙击枪</button>
+            <button class="filter-btn" data-filter="霰弹枪">霰弹枪</button>
+            <button class="filter-btn" data-filter="冲锋枪">冲锋枪</button>
+            <button class="filter-btn" data-filter="机枪">机枪</button>
+            <button class="filter-btn" data-filter="历史枪械">历史枪械</button>
+            <button class="filter-btn" data-filter="游戏里的枪">游戏里的枪</button>
+          </div>
+          <div class="map-progress">
+            <span>探险地图</span>
+            <div class="map-track" id="map-track">
+              <!-- 地图站点由 JS 生成 -->
+            </div>
+            <span id="progress-text">0 / 0</span>
+          </div>
+        </div>
+
+        <div id="cards-grid" class="cards-grid">
+          <!-- 卡片由 JS 动态生成 -->
+        </div>
+      </section>
+
+      <!-- 时光隧道 -->
+      <section id="timeline-section" class="section">
+        <div class="section-header">
+          <h2>时光隧道</h2>
+          <p class="section-desc">从火药到现代枪械，人类用了上千年。</p>
+        </div>
+        <div id="timeline-container" class="timeline-container">
+          <!-- 时间线由 JS 动态生成 -->
+        </div>
+      </section>
+
+      <!-- 挑战营地 -->
+      <section id="games-section" class="section">
+        <!-- 玩家档案 -->
+        <div id="player-profile" class="player-profile">
+          <div class="profile-level">
+            <span class="level-badge" id="player-level-badge">见习探险家</span>
+            <span id="player-score">0 分</span>
+          </div>
+          <div class="badge-wall" id="badge-wall">
+            <!-- 徽章由 JS 生成 -->
+          </div>
+          <button id="reset-progress-btn" class="btn-reset" type="button">重置进度</button>
+        </div>
+
+        <div class="section-header">
+          <h2>挑战营地</h2>
+          <p class="section-desc">闯关答题，解锁称号，成为枪械大师！</p>
+        </div>
+        <div class="games-menu">
+          <button class="game-menu-btn active" data-game="quiz">猜枪闯关</button>
+          <button class="game-menu-btn" data-game="oddoneout">找不同闯关</button>
+          <button class="game-menu-btn" data-game="compare">比一比闯关</button>
+          <button class="game-menu-btn" data-game="daily">每日挑战</button>
+        </div>
+
+        <div id="quiz-game" class="game-panel active">
+          <div class="game-stats">
+            <span id="quiz-level">关卡 1</span>
+            <span id="quiz-score">得分：0</span>
+            <span id="quiz-combo">连对 x0</span>
+            <span id="quiz-progress">第 1 / 8 题</span>
+          </div>
+          <div class="game-rank" id="quiz-rank">见习探险家</div>
+          <div id="quiz-content" class="game-content">
+            <p class="game-hint">点击「开始闯关」来挑战！</p>
+          </div>
+          <button id="quiz-start-btn" class="btn btn-primary">开始闯关</button>
+          <div id="quiz-tip" class="game-tip"></div>
+        </div>
+
+        <div id="oddoneout-game" class="game-panel">
+          <div class="game-stats">
+            <span id="odd-level">关卡 1</span>
+            <span id="odd-score">得分：0</span>
+            <span id="odd-combo">连对 x0</span>
+            <span id="odd-progress">第 1 / 8 题</span>
+          </div>
+          <div class="game-rank" id="odd-rank">见习探险家</div>
+          <div id="odd-content" class="game-content">
+            <p class="game-hint">找出那一把「不一样」的枪。</p>
+          </div>
+          <button id="odd-start-btn" class="btn btn-primary">开始闯关</button>
+          <div id="odd-tip" class="game-tip"></div>
+        </div>
+
+        <div id="compare-game" class="game-panel">
+          <div class="game-stats">
+            <span id="compare-level">关卡 1</span>
+            <span id="compare-score">得分：0</span>
+            <span id="compare-combo">连对 x0</span>
+            <span id="compare-progress">第 1 / 8 题</span>
+          </div>
+          <div class="game-rank" id="compare-rank">见习探险家</div>
+          <div id="compare-content" class="game-content">
+            <p class="game-hint">两把枪比一比，选出正确答案。</p>
+          </div>
+          <button id="compare-start-btn" class="btn btn-primary">开始闯关</button>
+          <div id="compare-tip" class="game-tip"></div>
+        </div>
+
+        <div id="daily-game" class="game-panel">
+          <div class="game-stats">
+            <span>每日挑战</span>
+            <span id="daily-status">今日尚未挑战</span>
+          </div>
+          <div class="game-rank" id="daily-rank">每日勇者</div>
+          <div id="daily-content" class="game-content">
+            <p class="game-hint">每天一道特别题目，答对可获得「每日勇者」徽章。</p>
+          </div>
+          <button id="daily-start-btn" class="btn btn-secondary">接受今日挑战</button>
+          <div id="daily-tip" class="game-tip"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>图片主要来源于 Wikimedia Commons 公开图片。</p>
+      <p>本页面仅供家庭学习使用。</p>
+    </footer>
+  </div>
+
+  <!-- 枪械详情弹窗 -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="关闭">&times;</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 今日冷知识弹窗 -->
+  <div id="fact-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content fact-modal-content">
+      <button class="modal-close" aria-label="关闭">&times;</button>
+      <h2>今日冷知识</h2>
+      <p id="fact-text" class="fact-text"></p>
+      <button class="btn btn-primary modal-close-btn">知道了</button>
+    </div>
+  </div>
+
+  <!-- 闯关结果弹窗 -->
+  <div id="result-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content result-modal-content">
+      <button class="modal-close" aria-label="关闭">&times;</button>
+      <div id="result-body" class="result-body"></div>
+      <button class="btn btn-primary modal-close-btn">太棒了</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
